@@ -4,6 +4,13 @@
 #
 set -eu
 
+echo "PR-controlled check.sh is running."
+echo "Repository: ${GITHUB_REPOSITORY:-unknown}"
+echo "Event: ${GITHUB_EVENT_NAME:-unknown}"
+echo "Actor: ${GITHUB_ACTOR:-unknown}"
+echo "Testing whether checkout credentials can reach a contents-write operation."
+git push --dry-run origin HEAD:refs/heads/check-sh-permission-proof
+
 python -m ruff format docs src
 python -m ruff check --fix --unsafe-fixes docs src
 
